@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import ViewCounter from "./view-counter";
 export const revalidate = 300;
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -11,7 +12,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const db = createClient(url, key);
   const { data } = await db.from("posts").select("*").eq("slug", slug).eq("published", true).maybeSingle();
   if (!data) notFound();
-  return <main style={{maxWidth:760,margin:"70px auto",padding:"0 24px",color:"var(--text)"}}>
+  return <main style={{maxWidth:760,margin:"70px auto",padding:"0 24px",color:"var(--text)"}}><ViewCounter slug={slug} />
     <Link href="/#writing">← All writing</Link><p style={{color:"var(--accent)",marginTop:40}}>{data.category} · {new Date(data.created_at).toLocaleDateString("en",{month:"long",day:"numeric",year:"numeric"})}</p>
     <h1 style={{fontSize:"clamp(38px,7vw,60px)",letterSpacing:"-2px",lineHeight:1.08}}>{data.title}</h1>
     <p style={{fontSize:18,lineHeight:1.8,color:"var(--muted)"}}>{data.excerpt}</p>
