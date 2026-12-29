@@ -1,11 +1,12 @@
 import { profile } from "@/lib/profile";
 import Link from "next/link";
+import PrintButton from "./print-button";
 
 export const metadata = { title: "Résumé — Ahnab Tahmid" };
 
 export default function ResumePage() {
   return <main className="resume-page">
-    <div className="resume-toolbar"><Link href="/">← Portfolio</Link><button onClick={() => {}}>Print / Save PDF</button></div>
+    <div className="resume-toolbar"><Link href="/">← Portfolio</Link><PrintButton /></div>
     <article className="resume-sheet">
       <header className="resume-header">
         <h1>{profile.name}</h1><p>{profile.headline}</p>
