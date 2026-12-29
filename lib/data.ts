@@ -1,4 +1,4 @@
-export type Project = { id: string; title: string; description: string; tags: string[]; details: string; demo_url?: string; repo_url?: string; featured?: boolean };
+export type Project = { id: string; slug?: string; title: string; description: string; tags: string[]; details: string; demo_url?: string; repo_url?: string; featured?: boolean };
 export type Post = { id: string; title: string; slug: string; excerpt: string; content: string; category: string; created_at: string; views?: number };
 export const starterProjects: Project[] = [
  { id:"p1", title:"Personal Portfolio", description:"A responsive portfolio with projects, writing and a contact form.", tags:["Next.js","TypeScript","UI"], details:"A full-stack portfolio starter with database-backed content and a protected admin area.", repo_url:"https://github.com/ahnabbd-jpg/personal-portfolio", featured:true },
